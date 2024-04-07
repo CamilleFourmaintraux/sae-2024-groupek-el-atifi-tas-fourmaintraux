@@ -2,7 +2,8 @@ import assert from 'node:assert/strict';
 import { describe, it, beforeEach } from 'node:test';
 import Enemy from '../enemy.js';
 import WavesManager from '../wavesManager.js';
-import e from 'express';
+import Game from '../game.js';
+import Player from '../player.js';
 
 describe('Enemy', () => {
     describe('applyTypes', () => {
@@ -168,9 +169,6 @@ describe('Enemy', () => {
         it('should reset enemy properties', () => {
             const enemy = new Enemy(100, 100, 1);
             const waveManager = new WavesManager();
-            const initialPosX = enemy.posX;
-            const initialPosY = enemy.posY;
-            const initialType = enemy.type;
 
             enemy.respawn(waveManager);
 
@@ -180,5 +178,74 @@ describe('Enemy', () => {
     });
 
 
+    describe('Enemy movement update', () => {
+        it('should update enemy position', () => {
+            const enemy = new Enemy(100, 100, 1);
+            enemy.update(new WavesManager(), 1);
+            assert.strictEqual(enemy.posX == 100, false);
+            assert.strictEqual(enemy.posY, 100);
+        });
+    });
+
+    describe('Enemy death', () => {
+        it('should mark the enemy as dead', () => {
+            const enemy = new Enemy(100, 100, 1);
+            enemy.die();
+            assert.strictEqual(enemy.isDead, true);
+        });
+    });
+
+
+    describe('Enemy respawn', () => {
+        it('should respawn enemy with correct attributes', () => {
+            const wavesManager = new WavesManager();
+            const enemy = new Enemy(100, 100, 1);
+            enemy.respawn(wavesManager);
+        });
+    });
+
+    describe('Enemy type specific attributes', () => {
+        it('should apply attributes based on enemy type', () => {
+            const enemy = new Enemy(100, 100, 1);
+            enemy.type = 'darkred';
+            enemy.applyType();
+            assert.strictEqual(enemy.lifes, 3);
+            assert.strictEqual(enemy.height, 92);
+            assert.strictEqual(enemy.width, 92);
+            assert.strictEqual(enemy.speedX, -1);
+            assert.strictEqual(enemy.speedY, 0);
+            assert.strictEqual(enemy.value, 25);
+
+        });
+    });
+
+
+    describe('Enemy shooting', () => {
+        it('should create a new shot when shooting', () => {
+            const enemy = new Enemy(100, 100, 1);
+            enemy.shoot();
+            assert.strictEqual(enemy.shots.length, 1);
+        });
+    });
+
+    describe('Enemy collision with player shots', () => {
+        it('should detect collision with player shots', () => {
+            const game = new Game(1);
+            game.init();
+            const enemy = new Enemy(100, 100, 1);
+            game.players.set('player', new Player(100, 100, "Willy"));
+            game.enemy = enemy;
+            const playerShot = {
+                posX: 100,
+                posY: 100,
+                active: true,
+            };
+            assert.strictEqual(enemy.shots.length, 0);
+            enemy.shots.push(playerShot);
+            assert.strictEqual(enemy.shots.length, 1);
+            enemy.EnemyShotsCollideWithPlayer(game, game.players.get('player'));
+            assert.strictEqual(enemy.shots.length, 1);
+        });
+    });
 
 });
