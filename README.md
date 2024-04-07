@@ -3,6 +3,22 @@
 
 Objectif : Réaliser un jeu en ligne multi-joueur de type "shoot them up" par équipe de 3.
 
+## Sommaire
+
+1. [Participants](#participants)
+2. [Diagrammes des communications client/serveur](#diagrammes-des-échanges-clientserveur)
+3. [Milestones](#milestones)
+    - [Version Basique](#version-basique-prototype) : [Difficultés techniques rencontrées](#difficultés-techniques)
+    - [Version Intermédiaire](#version-intermédiaire) : [Difficultés techniques rencontrées](#difficultc3a9s-techniques-1)
+    - [Version Avancée](#version-avancée) : [Difficultés techniques rencontrées](#difficultc3a9s-techniques-2)
+    - [Version Achevée](#version-achevé) : [Difficultés techniques rencontrées](#difficultc3a9s-techniques-3)
+4. [Ce dont on est le plus fier](#ce-dont-on-est-le-plus-fier)
+5. [Les vues](#les-vues)
+6. [Bon à savoir](#bon-à-savoir)
+    - [Pouvoirs](#pouvoirs)
+    - [Ennemis](#ennemies)
+
+
 ## Participants
 
 - [Yliess El Atifi](yliess.elatifi.etu@univ-lille.fr)
@@ -56,7 +72,7 @@ L'objectif de ce prototype était de comprendre tout ce qui était nécessaire p
 
 #### Difficultés techniques
 
-Ici la plus grande difficulté à été de faire le système de collision. Au final nous avons créer une classe Entity qui gère les collisions et que tous les autres classes étendent, de cette manière n'importe quel chose dans notre jeu peut détecter n'importe quel autre, selon ce qu'on veut. Une collision est un objet javascript conteannt 4 coordonnées : les quatres sommets du carré qui représentent la hit-box des entités. Lorsque l'on veut détecter la collision entre deux entités, on calcule celle qui est la plus grande, puis on vérifie si l'entité plus petite à au moins l'un de ses quatres points de collisions dans la plus grande. Si oui, alors il y a collision. Ce système n'est pas parfait, car il ne fonctionne quasiment uniquement avec des collions carrés, dans le cas de collisions plus particulières, ce système n'est plus du tout efficace et donc limite la forme que peuvent prendre les collisions. On ne s'en est aps rendu compte au début, car nos ennemis avait des formes basiques mais c'est pour cela que le laser à une collision en réalité à peu plus grande que ce qu'on affiche, afin d'éviter des bugs. C'est aussi ce qui nous a donné l'idée de donner un bouclier au boss, en plus de permettre de montrer aux joueurs qu'ils lui causent bel et bien des dégâts et de le rendre plus original, ce bouclier permet de justifier de donner au boss une collision bien carré, sans donner l'impression d'un bug.
+Ici la plus grande difficulté à été de faire le système de collision. Au final nous avons créer une classe Entity qui gère les collisions et que tous les autres classes étendent, de cette manière n'importe quel chose dans notre jeu peut détecter n'importe quel autre, selon ce qu'on veut. Une collision est un objet javascript conteannt 4 coordonnées : les quatres sommets du carré qui représentent la hit-box des entités. Lorsque l'on veut détecter la collision entre deux entités, on calcule celle qui est la plus grande, puis on vérifie si l'entité plus petite à au moins l'un de ses quatres points de collisions dans la plus grande. Si oui, alors il y a collision. Ce système n'est pas parfait, car il ne fonctionne quasiment uniquement avec des collions carrés, dans le cas de collisions plus particulières, ce système n'est plus du tout efficace et donc limite la forme que peuvent prendre les collisions. On ne s'en est pas rendu compte au début, car nos ennemis avait des formes basiques mais c'est pour cela que le laser à une collision en réalité à peu plus grande que ce qu'on affiche, afin d'éviter des bugs. C'est aussi ce qui nous a donné l'idée de donner un bouclier au boss, en plus de permettre de montrer aux joueurs qu'ils lui causent bel et bien des dégâts et de le rendre plus original, ce bouclier permet de justifier de donner au boss une collision bien carré, sans donner l'impression d'un bug.
 
 ### Version intermédiaire
 
