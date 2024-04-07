@@ -2,6 +2,8 @@ import assert from 'node:assert/strict';
 import { describe, it, beforeEach } from 'node:test';
 import Enemy from '../enemy.js';
 import WavesManager from '../wavesManager.js';
+import Game from '../game.js';
+import Player from '../player.js';
 
 describe('Enemy', () => {
     describe('applyTypes', () => {
@@ -217,6 +219,7 @@ describe('Enemy', () => {
         });
     });
 
+
     describe('Enemy shooting', () => {
         it('should create a new shot when shooting', () => {
             const enemy = new Enemy(100, 100, 1);
@@ -225,5 +228,24 @@ describe('Enemy', () => {
         });
     });
 
+    describe('Enemy collision with player shots', () => {
+        it('should detect collision with player shots', () => {
+            const game = new Game(1);
+            game.init();
+            const enemy = new Enemy(100, 100, 1);
+            game.players.set('player', new Player(100, 100, "Willy"));
+            game.enemy = enemy;
+            const playerShot = {
+                posX: 100,
+                posY: 100,
+                active: true,
+            };
+            assert.strictEqual(enemy.shots.length, 0);
+            enemy.shots.push(playerShot);
+            assert.strictEqual(enemy.shots.length, 1);
+            enemy.EnemyShotsCollideWithPlayer(game, game.players.get('player'));
+            assert.strictEqual(enemy.shots.length, 1);
+        });
+    });
 
 });
