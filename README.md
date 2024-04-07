@@ -9,26 +9,6 @@ Objectif : Réaliser un jeu en ligne multi-joueur de type "shoot them up" par é
 - [Fourmaintraux Camille](camille.fourmaintraux.etu@univ-lille.fr)
 - [Atilla Tas](atilla.tas.etu@univ-lille.fr)
 
-## Les Vues
-
-L'accueil - Rejoindre une partie
-![Rejoindre une partie](client/public/res/readme/images/ViewFormulaire1.png)
-
-L'accueil - Créer une partie
-![Créer une partie](client/public/res/readme/images/ViewFormulaire2.png)
-
-Lorsque l'on est en jeu
-![En jeu](client/public/res/readme/images/ViewInGame.png)
-
-L'écran de Game Over
-![Game Over](client/public/res/readme/images/ViewGameOver.png)
-
-Le tableau des scores
-![Tableau des scores](client/public/res/readme/images/ViewScoreBoard.png)
-
-Les crédits
-![Crédits](client/public/res/readme/images/ViewCredits.png)
-
 ## Diagrammes des échanges client/serveur
 
 ![Menu d'accueil](https://via.placeholder.com/468x300?text=Diagramme)
@@ -41,7 +21,7 @@ texte
 
 ### Version basique (prototype)
 
-![Jeu basique](client/public/res/readme/videos/versionBasique.gif)
+[![Js'em up - Version Basique](client/public/res/readme/videos/versionBasique.gif)](https://youtu.be/hXNVR_3hmsA?si=EE5EIjuoLRbV4R31 "Js'em up - Version basique")
 
 #### Description
 
@@ -60,7 +40,7 @@ Ici la plus grande difficulté à été de faire le système de collision. Au fi
 
 ### Version intermédiaire
 
-![Jeu basique](client/public/res/readme/videos/versionInter.gif)
+[![Js'em up - Version intermédiaire](client/public/res/readme/videos/versionInter.gif)](https://youtu.be/rzeatNjpwzo?si=hG4XgnI-TwyCBMjX "Js'em up - Version intermédiaire")
 
 #### Description
 
@@ -78,7 +58,7 @@ La plus grande difficulté que nous avons rencontré dans cette version à été
 
 ### Version avancée
 
-![Jeu basique](client/public/res/readme/videos/versionAvance.gif)
+[![Js'em up - Version avancée](client/public/res/readme/videos/versionAvance.gif)](https://youtu.be/ovonGu42MWU?si=YLLNJVyrEQalhvs1 "Js'em up - Version avancée")
 
 #### Description
 
@@ -98,7 +78,7 @@ La transition du jeu complet solo en un jeu complet multijoueur était trop comp
 
 ### Version achevé
 
-![vidéo version achevé placeholder](https://via.placeholder.com/468x300?text=Insérer+la+vidéo+du+jeu+final)
+[![Js'em up - Version achevée](client/public/res/readme/videos/versionFinal.gif)](https://www.youtube.com/watch?v=kP4sE6ihUc4 "Js'em up - Version achevée")
 
 #### Description
 
@@ -115,6 +95,27 @@ Le deuxième plus important serait d'ajouter plus de fonctionnalités pour rendr
 
 ## Ce dont on est le plus fier
 
-//A Faire
+Dans ce projet, nous sommes fier d'avoir réussi à respecter le cahoer des charges, tout en ayant pu ajouter la plupart des fonctionnalités suplémentaire que nous voulions. De plus, nous sommes particulièrement fier des déplacements du joueur, ses tirs, l'inertie, l'accélération, tout ça s'emboitent bien et rendent le jeu plutôt agréable à jouer. L'effet de particules et l'effet sonore à la mort des ennemis aussi et participent à rendre le jeu satisfaisant.
 
-perso : les mouvements fluides. Les déplacements du joueur, ses tirs, l'inertie, l'accélération, tout ça s'emboitent bien et rendent le jeu agréable à jouer. L'effet de particules et l'effet sonore à la mort des ennemis aussi.
+Le jeu est disponible en ligne et jouable à plusieurs à tout moment en suivant ce lien : [js-em-up_herokuapp](https://js-em-up-15d394d3335f.herokuapp.com/)
+
+
+## Les Vues
+
+L'accueil - Rejoindre une partie
+![Rejoindre une partie](client/public/res/readme/images/ViewFormulaire1.png)
+
+L'accueil - Créer une partie
+![Créer une partie](client/public/res/readme/images/ViewFormulaire2.png)
+
+Lorsque l'on est en jeu
+![En jeu](client/public/res/readme/images/ViewInGame.png)
+
+L'écran de Game Over
+![Game Over](client/public/res/readme/images/ViewGameOver.png)
+
+Le tableau des scores
+![Tableau des scores](client/public/res/readme/images/ViewScoreBoard.png)
+
+Les crédits
+![Crédits](client/public/res/readme/images/ViewCredits.png)
