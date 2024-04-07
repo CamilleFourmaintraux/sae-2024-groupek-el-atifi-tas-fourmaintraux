@@ -483,7 +483,7 @@ function render() {
 	if (isCurrentClientDead) {
 		Client_Player.showMessage(
 			context,
-			'Vous êtes mort! En attente de réapparition...',
+			'Vous etes mort! En attente de reapparition...',
 			'28px',
 			'white',
 			canvas.width / 5,
