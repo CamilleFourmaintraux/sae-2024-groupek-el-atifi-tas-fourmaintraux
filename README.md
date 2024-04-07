@@ -56,7 +56,7 @@ L'objectif de ce prototype était de comprendre tout ce qui était nécessaire p
 
 #### Difficultés techniques
 
-Ici la plus grande difficulté à été de faire le système de collision. Au final nous avons créer une classe Entity qui gère les collisions et que tous les autres classes étendent, de cette manière n'importe quel chose dans notre jeu peut détecter n'importe quel autre, selon ce qu'on veut.
+Ici la plus grande difficulté à été de faire le système de collision. Au final nous avons créer une classe Entity qui gère les collisions et que tous les autres classes étendent, de cette manière n'importe quel chose dans notre jeu peut détecter n'importe quel autre, selon ce qu'on veut. Une collision est un objet javascript conteannt 4 coordonnées : les quatres sommets du carré qui représentent la hit-box des entités. Lorsque l'on veut détecter la collision entre deux entités, on calcule celle qui est la plus grande, puis on vérifie si l'entité plus petite à au moins l'un de ses quatres points de collisions dans la plus grande. Si oui, alors il y a collision. Ce système n'est pas parfait, car il ne fonctionne quasiment uniquement avec des collions carrés, dans le cas de collisions plus particulières, ce système n'est plus du tout efficace et donc limite la forme que peuvent prendre les collisions. On ne s'en est aps rendu compte au début, car nos ennemis avait des formes basiques mais c'est pour cela que le laser à une collision en réalité à peu plus grande que ce qu'on affiche, afin d'éviter des bugs. C'est aussi ce qui nous a donné l'idée de donner un bouclier au boss, en plus de permettre de montrer aux joueurs qu'ils lui causent bel et bien des dégâts et de le rendre plus original, ce bouclier permet de justifier de donner au boss une collision bien carré, sans donner l'impression d'un bug.
 
 ### Version intermédiaire
 
@@ -64,7 +64,7 @@ Ici la plus grande difficulté à été de faire le système de collision. Au fi
 
 #### Description
 
-Dans la 2ème Milestone, nous avons voulu tester d'ajouter plus de fonctionnalités, encore une fois sans nous soucier de l'apparence du jeu, uniquement la jouabilité. Dans cette version, nous avons ajouté :
+Dans cette deuxième version, nous avons voulu tester d'ajouter plus de fonctionnalités, encore une fois sans nous soucier de l'apparence du jeu, uniquement la jouabilité. Dans cette version, nous avons ajouté :
 
 - les premiers élements de ATH (les vies, les vagues, le score)
 - différents types d'ennemis
@@ -74,7 +74,7 @@ Dans la 2ème Milestone, nous avons voulu tester d'ajouter plus de fonctionnalit
 
 #### Difficultés techniques
 
-La plus grande difficulté que nous avons rencontré dans cette version à été de chargé les images afin qu'elles s'affichent correctement dans le jeu. Il a fallu créer un ImageLoader, qui doit chargé les images dans le jeu dès le début, afin qu'elles soient disponible dès qu'on en a besoin après une fois dans le jeu.
+La plus grande difficulté que nous avons rencontré dans cette version à été de chargé les images afin qu'elles s'affichent correctement dans le jeu. Il a fallu créer un ImageLoader, qui doit chargé les images dans le jeu dès le début, afin qu'elles soient disponible dès qu'on en a besoin après une fois dans le jeu. De même pour les effets sonores qui avaient le même problème, donc nous avons utilisé la même solution.
 
 ### Version avancée
 
@@ -82,7 +82,7 @@ La plus grande difficulté que nous avons rencontré dans cette version à été
 
 #### Description
 
-Cette version améliore l'écran de connexion ainsi que les déplacements en ajoutant l'accélération et l'inertie.
+Cette troisième version améliore l'écran de connexion ainsi que les déplacements en ajoutant l'accélération et l'inertie.
 De plus, cette version ajoute aussi :
 
 - Un écran de GameOver quand le joueur n'a plus de vie
@@ -95,6 +95,7 @@ De plus, cette version ajoute aussi :
 
 C'est à cette version que nous avons introduis le multijoueur.
 La transition du jeu complet solo en un jeu complet multijoueur était trop compliqué, nous avons donc dû repartir de zéro, et tout recoder jusqu'ici en incluant cette fois-ci le multijoueur afin que le projet puisse fonctionner.
+Repartir de zéro nous a aussi parmis de revoir certains aspects de notre jeu, et de les améliorer, en prenant en compre cette fois-ci le côté multijoueur du gameplay.
 
 ### Version achevé
 
@@ -102,11 +103,12 @@ La transition du jeu complet solo en un jeu complet multijoueur était trop comp
 
 #### Description
 
-Dans cette version finale du jeu, nous avons ajouté les salles(room) afin que plusieurs parties puissent être jouées en même temps indépendamment les unes des autres.
+Dans cette quatrième version et version finale du jeu, nous avons ajouté les salles(room) afin que plusieurs parties puissent être jouées en même temps indépendamment les unes des autres.
 
 #### Difficultés techniques
 
 Améliorer les performances et ajouter les rooms ont étés les plus gros défis de cette dernière versions.
+Nous avons eu beaucoup de difficulté avec les rooms car elles permettaient à un client d'être dans plusieurs rooms en même temps, ce qui donnait un résultat ...psychédélique. Après des séances intensives de réflexions, on s'est rendu compte que nous avions juste oublié de dire à la socket de quitter la room associé avant d'en rejoindre une autre.
 
 ## Points d'améliorations possible
 
@@ -115,7 +117,7 @@ Le deuxième plus important serait d'ajouter plus de fonctionnalités pour rendr
 
 ## Ce dont on est le plus fier
 
-Dans ce projet, nous sommes fier d'avoir réussi à respecter le cahoer des charges, tout en ayant pu ajouter la plupart des fonctionnalités suplémentaire que nous voulions. De plus, nous sommes particulièrement fier des déplacements du joueur, ses tirs, l'inertie, l'accélération, tout ça s'emboitent bien et rendent le jeu plutôt agréable à jouer, de même pour les effets de particules et les effets sonore qui participent aussi à rendre le jeu satisfaisant.
+Dans ce projet, nous sommes fier d'avoir réussi à respecter le cahier des charges, tout en ayant pu ajouter la plupart des fonctionnalités suplémentaires que nous voulions. De plus, nous sommes particulièrement fier du fait que le jeu est globalement plutôt satisfaisant à jouern grâce aux déplacements du joueur, ses tirs, l'inertie, l'accélération... tout ça s'emboitent bien et rendent le jeu plutôt agréable à jouer, de même pour les effets de particules et les effets sonore qui participent aussi à rendre le jeu satisfaisant.
 
 Le jeu est disponible en ligne et jouable à plusieurs à tout moment en suivant ce lien : [js-em-up_herokuapp](https://js-em-up-15d394d3335f.herokuapp.com/)
 
@@ -139,3 +141,63 @@ Le jeu est disponible en ligne et jouable à plusieurs à tout moment en suivant
 
 ### Les crédits
 ![Crédits](client/public/res/readme/images/ViewCredits.png)
+
+## Bon à savoir
+
+### Pouvoirs :
+
+- Invincible : Rend le joueur invincible pendant un temps limité. Moins il reste de temps, plus le bouclier clignote.
+
+- Life : Ajoute une vie aux vies de l'équipe.
+
+- ScoreMultiplier : Multiplie tous les points obtenus pendant un temps limité.
+
+- Ice : Réduis l'inertie, causant un effet de glissade et rendant le vaisseau pus rapide mais aussi plus difficile à contrôler.
+
+- Perforation : Les tirs ne se détruisent pas au contact d'un ennemis, permettant notamment de détruire en un coup les astéroides ou plusieurs ennemies à la fois ou même d'infliger de très lourds dégâts aux boss.
+
+- Laser : Tire en continu un laser pedant un temps court. Le laser détruit tout sur son passage sauf les boss.
+Ce bonus est donc similaire à celui de perforation à la différence qu'il est plus puissant mais dure bien moins longtemps et n'est pas efficace contre les boss.
+
+- TriShot : Extrêment puissant mais très court, ce bonus permet de tirer trois balles dans trois directions différentes en même temps, réduisant en charpie vos ennemis.
+
+### Ennemies
+
+La valeur, la force et la quantité d'ennemis dépend de la difficulté.
+
+#### Navette
+![Navette](client/public/res/images/enemy0.png)
+
+L'ennemi le plus faible, se contente d'avancer tout droit. Au moins sa couleur siombre le rend un peu plus discret que les autres.
+
+Valeurs : 10
+
+
+#### Vaisseau
+![Vaisseau](client/public/res/images/enemy1.png)
+
+Similaire à la navette, à la différence qu'il se déplace de haut en bas, les rendant plus compliqué à atteindre.
+
+Valeur : 12
+
+#### Chasseur
+![Chasseur](client/public/res/images/enemy2.png)
+
+Possède les mêmes capacités de déplacements que la navette ou le vaisseau, mais en un peu moins rapide. Sa grande force est sa capacité à tirer, ses tirs étant petits et rapides, ils sont parfosi compliqué à éviter. C'est l'ennemi le plus dangereux.
+
+Valeur : 20
+
+#### Astéroide
+![Astéroide](client/public/res/images/asteroid1.png)
+
+Les astéroides bougent en ligne droite. Ils sont assez gros et ils ont plusieurs points de vies. Chaque fois qu'ils sont touchés, leur taille rétrécit, les rendant de plus en plus difficile à toucher.
+
+Valeur : 25
+
+#### Boss
+![Boss](client/public/res/images/boss.png)
+
+Les boss sont une version améliorée et sous stéroides des chasseurs. Ils ont le même déplacement, à la différence qu'ils tirent deux fois plus vite et que leurs tirs ont l'effet de perforation, pouvant ainsi détruire plusieurs joueurs à la fois.
+Ils ont une grande quantité de vies, plusieurs joueurs devront se mettre à lui tirer dessus ensemble pour le vaincre dans les difficultés les plus dures. Leurs boucliers les immunises aux lasers, mais les laisse sensible aux tirs perforants.
+
+Valeur : 50
