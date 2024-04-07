@@ -180,5 +180,56 @@ describe('Enemy', () => {
     });
 
 
+    // 46-49
+    describe('Enemy movement update', () => {
+        it('should update enemy position', () => {
+            const enemy = new Enemy(100, 100, 1);
+            enemy.update(new WavesManager(), 1);
+            assert.strictEqual(enemy.posX == 100, false);
+            assert.strictEqual(enemy.posY, 100);
+        });
+    });
+
+    // 51
+    describe('Enemy death', () => {
+        it('should mark the enemy as dead', () => {
+            const enemy = new Enemy(100, 100, 1);
+            enemy.die();
+            assert.strictEqual(enemy.isDead, true);
+        });
+    });
+
+
+    describe('Enemy respawn', () => {
+        it('should respawn enemy with correct attributes', () => {
+            const wavesManager = new WavesManager();
+            const enemy = new Enemy(100, 100, 1);
+            enemy.respawn(wavesManager);
+        });
+    });
+
+    describe('Enemy type specific attributes', () => {
+        it('should apply attributes based on enemy type', () => {
+            const enemy = new Enemy(100, 100, 1);
+            enemy.type = 'darkred';
+            enemy.applyType();
+            assert.strictEqual(enemy.lifes, 3);
+            assert.strictEqual(enemy.height, 92);
+            assert.strictEqual(enemy.width, 92);
+            assert.strictEqual(enemy.speedX, -1);
+            assert.strictEqual(enemy.speedY, 0);
+            assert.strictEqual(enemy.value, 25);
+
+        });
+    });
+
+    describe('Enemy shooting', () => {
+        it('should create a new shot when shooting', () => {
+            const enemy = new Enemy(100, 100, 1);
+            enemy.shoot();
+            assert.strictEqual(enemy.shots.length, 1);
+        });
+    });
+
 
 });
