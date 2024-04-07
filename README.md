@@ -11,11 +11,31 @@ Objectif : Réaliser un jeu en ligne multi-joueur de type "shoot them up" par é
 
 ## Diagrammes des échanges client/serveur
 
-![Menu d'accueil](https://via.placeholder.com/468x300?text=Diagramme)
+![Crédits](client/public/res/readme/images/diagrammeCvS.png)
+![Crédits](client/public/res/readme/images/diagrammeSvC.png)
 
 ### Explications
 
-texte
+Le serveur s'occupe de tout les calculs du jeu et envoie juste les données nécessaire aux client pour leur permettre d'afficher ce qu'il se passe.
+
+#### Diagramme Client vers Serveur :
+- ***Connexion WebSocket :*** prévient le serveur qu'un nouveau joueur est connecté.
+- ***verifRoomExit*** : vérifie que la room que le joueur essaye de rejoindre existe bel et bien
+- ***roomExisted*** : permet au serveur de confirmer au client que la room existe.
+- ***submit*** : c'est un message important car il permet soit de joindre une partie, soit d'en créer une, en fonction de données contenues dans data.
+- ***keys*** : la flèche va dans les deux sens car dès qu'un client entre dans une partie, un échange constant entre est établi afin de transmettre les touches du client au serveur et permettre de mettre à jour le déplacement du joueur en fonction de celles-ci.
+- ***restart*** : prévient le serveur que le client souhaite redémarrer la partie.
+- ***mainmenu*** : prévient le serveur que le client souhaite revenir à l'écran d'accueil.
+- ***disconnect*** : prévient dès qu'un joueur se déconnecte.
+
+#### Diagramme Serveur vers Client:
+- ***roomJoined*** : prévient le client dès qu'il rejoint une room afin qu'il puisse afficher le code associé.
+- ***playerQuantity*** : dès que le serveur reçoit un changement quant au nombre de joueurs (par exemple lors d'une connexion ou d'une déconnexion), il envoie le nouveau nombre aux clients pour qu'ils puissent mettre à jour le compteur de la page d'accueil.
+- ***game*** : c'est un message important car il contient toute les données nécessaire pour permettre aux clients d'afficher le jeu. Plutôt que de multiplier les différents messages entre clients et serveur, nous avons décidés de regrouper toutes les données à envoyer dans un seul objet.
+- ***gameOver*** : de la même manière qu'on envoie toutes les données d'une partie en un seul coup, on envoie un ensemble de données à la fin d'une partie pour permettre au client déjà, de savoir que la partie est finie, mais aussi d'afficher ce qu'il à besoin.
+- ***time*** : dans notre jeu, on modifie des valeurs chaque secondes, notamment évidemment le temps. Dès que celui est modifié, on l'envoie aux joueurs pour qu'ils puissent le mettre à jour et qu'il soit synchronisé avec chaque joueurs.
+- ***playersKeys*** : on met à jour le joueur avec les nouveaux inputs.
+- ***score*** : à la fin d'une partie, on envoie les données contenues du tableau des scores aux clients pour qu'ils puissent l'afficher.
 
 ## Milestones
 
@@ -95,7 +115,7 @@ Le deuxième plus important serait d'ajouter plus de fonctionnalités pour rendr
 
 ## Ce dont on est le plus fier
 
-Dans ce projet, nous sommes fier d'avoir réussi à respecter le cahoer des charges, tout en ayant pu ajouter la plupart des fonctionnalités suplémentaire que nous voulions. De plus, nous sommes particulièrement fier des déplacements du joueur, ses tirs, l'inertie, l'accélération, tout ça s'emboitent bien et rendent le jeu plutôt agréable à jouer. L'effet de particules et l'effet sonore à la mort des ennemis aussi et participent à rendre le jeu satisfaisant.
+Dans ce projet, nous sommes fier d'avoir réussi à respecter le cahoer des charges, tout en ayant pu ajouter la plupart des fonctionnalités suplémentaire que nous voulions. De plus, nous sommes particulièrement fier des déplacements du joueur, ses tirs, l'inertie, l'accélération, tout ça s'emboitent bien et rendent le jeu plutôt agréable à jouer, de même pour les effets de particules et les effets sonore qui participent aussi à rendre le jeu satisfaisant.
 
 Le jeu est disponible en ligne et jouable à plusieurs à tout moment en suivant ce lien : [js-em-up_herokuapp](https://js-em-up-15d394d3335f.herokuapp.com/)
 
