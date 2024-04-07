@@ -122,20 +122,20 @@ Le jeu est disponible en ligne et jouable à plusieurs à tout moment en suivant
 
 ## Les Vues
 
-L'accueil - Rejoindre une partie
+### L'accueil - Rejoindre une partie
 ![Rejoindre une partie](client/public/res/readme/images/ViewFormulaire1.png)
 
-L'accueil - Créer une partie
+### L'accueil - Créer une partie
 ![Créer une partie](client/public/res/readme/images/ViewFormulaire2.png)
 
-Lorsque l'on est en jeu
+### Lorsque l'on est en jeu
 ![En jeu](client/public/res/readme/images/ViewInGame.png)
 
-L'écran de Game Over
+### L'écran de Game Over
 ![Game Over](client/public/res/readme/images/ViewGameOver.png)
 
-Le tableau des scores
+### Le tableau des scores
 ![Tableau des scores](client/public/res/readme/images/ViewScoreBoard.png)
 
-Les crédits
+### Les crédits
 ![Crédits](client/public/res/readme/images/ViewCredits.png)
