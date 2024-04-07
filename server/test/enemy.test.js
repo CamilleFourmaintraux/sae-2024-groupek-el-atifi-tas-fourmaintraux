@@ -2,7 +2,6 @@ import assert from 'node:assert/strict';
 import { describe, it, beforeEach } from 'node:test';
 import Enemy from '../enemy.js';
 import WavesManager from '../wavesManager.js';
-import e from 'express';
 
 describe('Enemy', () => {
     describe('applyTypes', () => {
@@ -168,9 +167,6 @@ describe('Enemy', () => {
         it('should reset enemy properties', () => {
             const enemy = new Enemy(100, 100, 1);
             const waveManager = new WavesManager();
-            const initialPosX = enemy.posX;
-            const initialPosY = enemy.posY;
-            const initialType = enemy.type;
 
             enemy.respawn(waveManager);
 
@@ -180,7 +176,6 @@ describe('Enemy', () => {
     });
 
 
-    // 46-49
     describe('Enemy movement update', () => {
         it('should update enemy position', () => {
             const enemy = new Enemy(100, 100, 1);
@@ -190,7 +185,6 @@ describe('Enemy', () => {
         });
     });
 
-    // 51
     describe('Enemy death', () => {
         it('should mark the enemy as dead', () => {
             const enemy = new Enemy(100, 100, 1);
