@@ -182,6 +182,28 @@ export default class Enemy extends Entity {
 	}
 
 	shoot() {
+		if (this.type == 'boss' && this.difficulty > 3) {
+			this.shots.push(
+				new Shot(
+					this.posX,
+					this.posY + this.height / 2 - Shot.height / 2 - 5,
+					false,
+					-Enemy.bulletSpeed,
+					Enemy.bulletSpeed / 5, this.type == 'boss',
+					false
+				)
+			);
+			this.shots.push(
+				new Shot(
+					this.posX,
+					this.posY + this.height / 2 - Shot.height / 2 - 5,
+					false,
+					-Enemy.bulletSpeed,
+					-Enemy.bulletSpeed / 5, this.type == 'boss',
+					false
+				)
+			);
+		}
 		this.shots.push(
 			new Shot(
 				this.posX,
