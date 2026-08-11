@@ -1,0 +1,31 @@
+# Render Blueprint — un seul Web Service.
+#
+# Contrairement à larping-tank (client statique + serveur séparés), ici le
+# serveur Express sert LUI-MÊME le client (fichiers statiques + bundle), et le
+# client se connecte en `io()` (même origine). Donc un seul service suffit.
+#
+# Build : construire le bundle client (webpack). Comme Render pose
+# NODE_ENV=production — ce qui fait que `npm install` élague les
+# devDependencies — et que webpack EST une devDependency, on force leur
+# installation avec `--include=dev` le temps du build.
+#
+# Start : `node .` (server/index.js). Le middleware webpack de dev est
+# désactivé en production ; le bundle déjà construit est servi en statique.
+#
+# Déploiement : pousser le dépôt sur GitHub, puis Render → New + → Blueprint.
+services:
+  - type: web
+    name: jsae
+    runtime: node
+    plan: free
+    buildCommand: npm install --include=dev && npm run build
+    startCommand: npm start
+    envVars:
+      # Désactive le middleware webpack de dev + active le service statique du
+      # bundle. (Render définit déjà NODE_ENV=production, mais on l'explicite
+      # pour que ce soit clair et robuste hors Render.)
+      - key: NODE_ENV
+        value: production
+    # Une page de suivi existe déjà (express-status-monitor) sur /status ;
+    # elle renvoie 200, ce qui en fait un health check pratique.
+    healthCheckPath: /status

@@ -1,7 +1,6 @@
 import http from 'http';
 import fs from 'fs';
 import express from 'express';
-import addWebpackMiddleware from './middlewares/addWebpackMiddleware.js';
 import { Server as IOServer } from 'socket.io';
 import Entity from './entity.js';
 import Player from './player.js';
@@ -11,10 +10,26 @@ import { getRandomInt } from './utils.js';
 
 const app = express();
 
-addWebpackMiddleware(app);
+// En développement, on branche le middleware webpack (compile le bundle à la
+// volée + hot-reload). En production (Render), on ne compile pas au runtime :
+// le bundle est déjà construit par l'étape de build, et on le sert en statique.
+const isProd = process.env.NODE_ENV === 'production';
+if (!isProd) {
+	// Dynamique : les dépendances webpack sont en devDependencies et absentes
+	// d'un install de production, donc on ne les importe qu'en développement.
+	const { default: addWebpackMiddleware } = await import(
+		'./middlewares/addWebpackMiddleware.js'
+	);
+	addWebpackMiddleware(app);
+}
 const httpServer = http.createServer(app);
 
 app.use(express.static('client'));
+// Sert client/public à la racine : le bundle est écrit dans
+// client/public/build/ mais index.html le charge via "/build/main.bundle.js".
+// En dev c'est le middleware webpack qui répond sur /build/ ; en prod il faut
+// que /build/... (et /public/... déjà couvert) résolvent sur le disque.
+app.use(express.static('client/public'));
 app.get('*', (req, res, next) => {
 	if (req.originalUrl === '/status') {
 		return next();
